@@ -166,12 +166,12 @@
     .mobile-menu-toggle{display:none}
     @media(max-width:600px){
       .hero{min-height:0;padding:18px 0 22px;background-image:linear-gradient(90deg,rgba(30,13,5,.08),rgba(45,20,8,.06)),url('assets/img/group-130646-mobile.webp');background-position:center bottom;background-size:cover}
-      .hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch}
+      .hero-grid{display:flex;flex-direction:column;gap:0;align-items:stretch;padding-top:68px}
       .hero-grid>div:first-child{display:contents}
       .brand{order:1;font-size:52px;line-height:.9;letter-spacing:.035em;margin:0 auto 10px;padding-top:10px}
       .brand-star{font-size:16px}
       .district{order:2;font-size:20px;line-height:1;margin:6px 0 0;padding-top:5px}
-      .script{order:3;font-size:clamp(26px,7.2vw,30px);line-height:.95;margin:6px 0 0;padding:8px 0 14px;white-space:nowrap;overflow:visible}
+      .script{order:3;font-size:clamp(26px,7.2vw,30px);line-height:.95;margin:6px 0 0;padding:8px 0 0;white-space:nowrap;overflow:visible}
       .script br{display:block;height:0;line-height:0;margin-top:-20px}
       .script>br + .script-wasted,.script>br + .script-wasted + .script-sweets{transform:translateY(-45px)}
       .script>span{padding:.16em .06em .24em;line-height:1.15;overflow:visible}
@@ -181,8 +181,7 @@
       .script>.script-wasted.gold{font-size:.95em}
       .script>br + .script-wasted{font-size:.74em}
       .hero .hero-media{order:4;width:100%;padding:0;margin:-32px 0 0;gap:14px}
-      .hero-logos{gap:28px}
-      .hero-logos img{height:64px}
+      .hero .hero-media{display:contents;order:initial;width:auto;padding:0;margin:0;gap:0}.hero-logos{position:absolute;top:0;left:0;order:0;width:100%;height:auto;margin:0;padding:0 0 12px;gap:24px;line-height:0}.hero-logos img{height:56px}.hero .hero-media>.placeholder,.hero .hero-media>.hero-video-wrap{order:5;margin-bottom:10px}.hero-copy{order:6}.hero .hero-actions{order:7}
       .hero-video-wrap{aspect-ratio:16/9}
       .hero-video-wrap .hero-video{height:auto;aspect-ratio:16/9;border-radius:14px;object-fit:cover}
       .hero-sound-toggle{right:10px;bottom:10px;width:34px;height:34px;font-size:15px}
