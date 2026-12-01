@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 
+const backendApiUrl = (process.env.BACKEND_API_URL || process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080").replace(/\/$/, "");
+
 const noCacheHeaders = [
   { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, proxy-revalidate" },
   { key: "Pragma", value: "no-cache" },
@@ -40,6 +42,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
+        // Keep browser API requests on the frontend origin so auth cookies are
+        // first-party, while forwarding them directly to the backend.
+        {
+          source: "/api/backend/:path*",
+          destination: `${backendApiUrl}/:path*`,
+        },
         // Serve the complete static landing document at the public project URL.
         // This keeps the URL unchanged while allowing crawlers to receive the
         // landing content in the first HTML response instead of only an iframe.
