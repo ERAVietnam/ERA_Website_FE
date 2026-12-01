@@ -1,5 +1,11 @@
+const directApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+const useSameOriginApi =
+  process.env.NEXT_PUBLIC_API_PROXY === 'true' || process.env.NODE_ENV === 'production';
+
 export const API_CONFIG = {
-  BASE_URL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080',
+  // Production uses the Next.js same-origin proxy so auth cookies belong to
+  // era.com.vn instead of being third-party cookies on the Cloud Run domain.
+  BASE_URL: useSameOriginApi ? '/api/backend' : directApiUrl,
   TIMEOUT: 30000,
   HEADERS: {
     'Content-Type': 'application/json',
