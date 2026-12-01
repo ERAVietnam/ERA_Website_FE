@@ -1,6 +1,8 @@
 const directApiUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8080';
+const isBrowser = typeof window !== 'undefined';
 const useSameOriginApi =
-  process.env.NEXT_PUBLIC_API_PROXY === 'true' || process.env.NODE_ENV === 'production';
+  isBrowser &&
+  (process.env.NEXT_PUBLIC_API_PROXY === 'true' || process.env.NODE_ENV === 'production');
 
 export const API_CONFIG = {
   // Production uses the Next.js same-origin proxy so auth cookies belong to
