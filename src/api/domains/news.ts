@@ -50,4 +50,12 @@ export const newsApi = {
 
   revokeArticle: (id: string) =>
     apiClient.patch<NewsArticle>(ENDPOINTS.NEWS.UPDATE(id) + '/revoke').then((res) => res.data),
+
+  uploadCustomHtml: (id: string, file: File) => {
+    const body = new FormData();
+    body.append('file', file);
+    return apiClient.post<{ id: string; slug: string; layoutType: string }>(ENDPOINTS.NEWS.CUSTOM_HTML(id), body, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    }).then((res) => res.data);
+  },
 };

@@ -125,6 +125,7 @@ function formatScope(scope: string): string {
 }
 
 function permissionDisplayLabel(permission: Permission): string {
+  if (permission.code === "news.articles.html.create") return "Tạo bài bằng HTML upload";
   if (
     permission.code === "news.articles.system" ||
     permission.code === "projects.system" ||
@@ -156,6 +157,10 @@ function getNewsArticleSections(perms: Permission[]): { scope: string; label: st
   if (byScope.system) {
     byScope.all = [...(byScope.all || []), ...byScope.system];
     delete byScope.system;
+  }
+  if (byScope.html) {
+    byScope.all = [...(byScope.all || []), ...byScope.html];
+    delete byScope.html;
   }
   return NEWS_ARTICLE_SCOPE_ORDER
     .filter((scope) => byScope[scope]?.length)
@@ -682,6 +687,7 @@ export function AccountManageForm({ initialData, onSave, onCancel }: Props) {
                                     );
                                     const isScopeDisabled =
                                       p.scope !== "all" &&
+                                      p.code !== "news.articles.html.create" &&
                                       allPermForThisAction &&
                                       selectedPermissionIds.has(allPermForThisAction.id);
                                     return (

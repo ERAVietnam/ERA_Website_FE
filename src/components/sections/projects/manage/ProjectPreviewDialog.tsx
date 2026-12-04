@@ -7,6 +7,7 @@ import type { ProjectFormData } from "./ProjectsManageForm";
 import { ProjectsFaqSection } from "../ProjectsFaqSection";
 import { ProjectOverviewTable } from "../ProjectOverviewTable";
 import { ExpandableProjectContent } from "../ExpandableProjectContent";
+import { SeoSharePreview } from "@/components/shared/SeoSharePreview";
 
 interface ProjectPreviewDialogProps {
   project: ProjectFormData | null;
@@ -22,6 +23,8 @@ export function ProjectPreviewDialog({ project, imagePreviewUrl, isOpen, onClose
   const completedFaqItems = project.faqs.filter(
     (item) => item.question.trim() && item.answer.trim()
   );
+  const projectDescription = project.content.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim().slice(0, 160);
+  const publicUrl = `https://era.com.vn/du-an/${project.slug}/`;
 
   return (
     <AdminDialog isOpen={isOpen} onClose={onClose} maxWidth="max-w-5xl">
@@ -54,6 +57,15 @@ export function ProjectPreviewDialog({ project, imagePreviewUrl, isOpen, onClose
         </div>
 
         <div className="flex-1 overflow-y-auto bg-white">
+          <SeoSharePreview
+            url={publicUrl}
+            title={`${project.name} | ERA Vietnam`}
+            socialTitle={project.name}
+            description={projectDescription}
+            imageUrl={imagePreviewUrl || project.imageMedia?.url}
+            canonicalUrl={project.canonicalUrl}
+            isIndexed={project.isIndexed}
+          />
           <div className="max-w-4xl mx-auto px-6 sm:px-10 py-10">
             {/* Title */}
             <h1
