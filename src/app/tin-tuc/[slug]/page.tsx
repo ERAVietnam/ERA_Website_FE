@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NewsDetailPage } from "@/components/sections/news";
+import { CustomHtmlArticlePage } from "@/components/sections/news/CustomHtmlArticlePage";
 import { newsApi } from "@/api/domains/news";
 import type { NewsArticle } from "@/types/api";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -100,6 +101,10 @@ export default async function NewsDetail({ params }: Props) {
 
   if (!isArticleVisible(article)) {
     notFound();
+  }
+
+  if (article.layoutType === "CUSTOM_HTML") {
+    return <CustomHtmlArticlePage slug={slug} />;
   }
 
   let relatedArticles: NewsArticle[] = [];

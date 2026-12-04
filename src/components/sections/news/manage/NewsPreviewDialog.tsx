@@ -5,6 +5,7 @@ import { AdminDialog } from "@/components/ui/admin/AdminDialog";
 import { NewsDetailPage } from "@/components/sections/news/NewsDetailPage";
 import { newsStatusConfig } from "@/lib/news/status";
 import type { NewsArticle } from "@/types/api";
+import { SeoSharePreview } from "@/components/shared/SeoSharePreview";
 
 interface NewsPreviewDialogProps {
   article: NewsArticle | null;
@@ -68,7 +69,15 @@ export function NewsPreviewDialog({ article, isOpen, onClose }: NewsPreviewDialo
           </div>
         </div>
         <div className="flex-1 overflow-y-auto">
-          <NewsDetailPage article={article} isPreview />
+          <SeoSharePreview
+            url={`https://era.com.vn/tin-tuc/${article.slug}/`}
+            title={article.metaTitle?.trim() || article.title}
+            description={article.metaDescription?.trim() || article.summary}
+            imageUrl={article.featuredImage?.url}
+            canonicalUrl={article.canonicalUrl}
+            isIndexed={article.isIndexed}
+          />
+          {article.layoutType !== "CUSTOM_HTML" && <NewsDetailPage article={article} isPreview />}
         </div>
     </AdminDialog>
   );

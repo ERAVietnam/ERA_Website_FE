@@ -64,6 +64,9 @@ export interface NewsArticle {
   metaDescription?: string | null;
   isIndexed?: boolean | null;
   canonicalUrl?: string | null;
+  layoutType?: "STANDARD" | "CUSTOM_HTML" | string;
+  customHtmlKey?: string | null;
+  customAssetPrefix?: string | null;
   publishedAt?: string | null;
   displayPublishedAt?: string;
   createdAt: string;
@@ -73,6 +76,7 @@ export interface NewsArticle {
 }
 
 export interface CreateArticleInput {
+  layoutType?: "STANDARD" | "CUSTOM_HTML";
   title: string;
   slug: string;
   summary?: string | null;

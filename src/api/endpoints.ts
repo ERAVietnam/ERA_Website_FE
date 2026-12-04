@@ -18,6 +18,7 @@ export const ENDPOINTS = {
     FAQS: (id: string) => `/articles/${id}/faqs`,
     FEATURED: (id: string) => `/articles/${id}/featured`,
     LOGS: (id: string) => `/articles/${id}/logs`,
+    CUSTOM_HTML: (id: string) => `/articles/${id}/custom-html`,
   },
   MEDIA: {
     UPLOAD: '/media/upload',

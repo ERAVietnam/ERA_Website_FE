@@ -164,8 +164,12 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
   const { hasPermission, account } = useAuth();
   const authorName = initialData?.author?.name ?? account?.name ?? "—";
   const [form, setForm] = useState<FormState>(() => articleToFormState(initialData));
+  const [layoutMode, setLayoutMode] = useState<"STANDARD" | "CUSTOM_HTML">(
+    initialData?.layoutType === "CUSTOM_HTML" ? "CUSTOM_HTML" : "STANDARD",
+  );
 
   const isSuperAdmin = hasPermission("system.super_admin");
+  const canUseCustomHtml = isSuperAdmin || hasPermission("news.articles.html.create");
   const isAuthor = initialData
     ? account?.id === initialData.authorId || isSuperAdmin
     : false;
@@ -176,6 +180,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
   const [featuredImageFile, setFeaturedImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string>(initialData?.featuredImage?.url || "");
   const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [customHtmlFile, setCustomHtmlFile] = useState<File | null>(null);
   const [pdfPreviewUrl, setPdfPreviewUrl] = useState<string>(initialData?.pdfMedia?.url || "");
   const [categories, setCategories] = useState<NewsCategory[]>([]);
   const [authorOptions, setAuthorOptions] = useState<AuthorOption[]>([]);
@@ -259,9 +264,10 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
       imagePreview !== initialImagePreview ||
       featuredImageFile !== null ||
       pdfPreviewUrl !== initialPdfPreview ||
-      pdfFile !== null
+      pdfFile !== null ||
+      customHtmlFile !== null
     );
-  }, [form, initialForm, status, imagePreview, initialImagePreview, featuredImageFile, pdfPreviewUrl, initialPdfPreview, pdfFile]);
+  }, [form, initialForm, status, imagePreview, initialImagePreview, featuredImageFile, pdfPreviewUrl, initialPdfPreview, pdfFile, customHtmlFile]);
 
   const isDirty = useMemo(() => {
     if (!initialData) {
@@ -270,18 +276,21 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
         imagePreview !== initialImagePreview ||
         featuredImageFile !== null ||
         pdfPreviewUrl !== initialPdfPreview ||
-        pdfFile !== null
+        pdfFile !== null ||
+        customHtmlFile !== null
       );
     }
     return isArticleDirty || isFaqDirty;
-  }, [initialData, form, initialForm, imagePreview, initialImagePreview, featuredImageFile, pdfPreviewUrl, initialPdfPreview, pdfFile, isArticleDirty, isFaqDirty]);
+  }, [initialData, form, initialForm, imagePreview, initialImagePreview, featuredImageFile, pdfPreviewUrl, initialPdfPreview, pdfFile, customHtmlFile, isArticleDirty, isFaqDirty]);
 
   useEffect(() => {
     queueMicrotask(() => {
       setForm(articleToFormState(initialData));
+      setLayoutMode(initialData?.layoutType === "CUSTOM_HTML" ? "CUSTOM_HTML" : "STANDARD");
       setImagePreview(initialData?.featuredImage?.url || "");
       setFeaturedImageFile(null);
       setPdfFile(null);
+      setCustomHtmlFile(null);
       setPdfPreviewUrl(initialData?.pdfMedia?.url || "");
       setIsEditingFaqs(!initialData);
       setIsFaqDirty(false);
@@ -530,6 +539,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
       slug: form.slug,
       summary: null,
       content: form.content,
+      layoutType: layoutMode,
       source: form.source || null,
       metaTitle: form.metaTitle || null,
       metaDescription: form.metaDescription || null,
@@ -825,6 +835,11 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
     skipSaveConfirmRef.current = false;
     setPendingAction(null);
 
+    if (layoutMode === "CUSTOM_HTML" && !customHtmlFile && initialData?.layoutType !== "CUSTOM_HTML") {
+      setPopup({ show: true, type: "error", message: "Vui lòng chọn file ZIP giao diện HTML." });
+      return;
+    }
+
     setIsLoading(true);
 
     const uploadedMediaIds: string[] = [];
@@ -862,6 +877,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
       const processedContent = await processContentImages(form.content, "news", "content-img", uploadedMediaIds);
 
       const payload = {
+        ...(canUseCustomHtml ? { layoutType: layoutMode } : {}),
         title: form.title,
         slug: form.slug,
         summary: null,
@@ -895,13 +911,17 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
             })),
           });
 
+      if (layoutMode === "CUSTOM_HTML" && customHtmlFile && saved.id) {
+        await newsApi.uploadCustomHtml(saved.id, customHtmlFile);
+      }
+
       setPopup({
         show: true,
         type: "success",
         message: initialData?.id ? "Cập nhật bài viết thành công!" : "Tạo bài viết thành công!",
       });
 
-      onSave(saved);
+      onSave(layoutMode === "CUSTOM_HTML" ? { ...saved, layoutType: "CUSTOM_HTML" } : saved);
     } catch (err) {
       await Promise.allSettled(uploadedMediaIds.map((id) => mediaApi.deleteMedia(id)));
       const apiErr = err as {
@@ -959,6 +979,38 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
             <X size={20} className="text-gray-500" />
           </Button>
         </div>
+
+        {!isReadOnly && canUseCustomHtml && (
+          <div className="mb-6 rounded-xl border border-gray-200 bg-gray-50 p-3">
+            <div className="mb-3 text-sm font-semibold text-gray-700">Loại giao diện bài viết</div>
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Loại giao diện bài viết">
+              <Button
+                type="button"
+                variant={layoutMode === "STANDARD" ? "primary" : "outline"}
+                size="sm"
+                aria-pressed={layoutMode === "STANDARD"}
+                onClick={() => {
+                  setLayoutMode("STANDARD");
+                  if (form.content === "Bài viết được đăng bằng giao diện HTML custom.") update("content", "");
+                }}
+              >
+                Bài thường
+              </Button>
+              <Button
+                type="button"
+                variant={layoutMode === "CUSTOM_HTML" ? "primary" : "outline"}
+                size="sm"
+                aria-pressed={layoutMode === "CUSTOM_HTML"}
+                onClick={() => {
+                  setLayoutMode("CUSTOM_HTML");
+                  update("content", "Bài viết được đăng bằng giao diện HTML custom.");
+                }}
+              >
+                Bài HTML upload
+              </Button>
+            </div>
+          </div>
+        )}
 
         {showNetworkError && <NetworkErrorPopup onRetry={() => window.location.reload()} />}
 
@@ -1309,8 +1361,25 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
               emptyReadOnlyText="Không có ảnh đại diện"
             />
 
+            {layoutMode === "CUSTOM_HTML" && <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4">
+              <label className="block text-sm font-semibold text-gray-700">Giao diện HTML custom (tuỳ chọn)</label>
+              <p className="mt-1 text-xs text-gray-500">ZIP phải có index.html ở thư mục gốc. Khi upload, bài sẽ hiển thị toàn bộ giao diện HTML thay cho layout tin tức mặc định.</p>
+              {!isReadOnly && canUseCustomHtml && (
+                <input
+                  type="file"
+                  accept=".zip,application/zip"
+                  className="mt-3 block w-full text-sm text-gray-600"
+                  onChange={(event) => setCustomHtmlFile(event.target.files?.[0] ?? null)}
+                />
+              )}
+              {customHtmlFile && <p className="mt-2 text-xs text-gray-600">Đã chọn: {customHtmlFile.name}</p>}
+              {initialData?.layoutType === "CUSTOM_HTML" && !customHtmlFile && (
+                <p className="mt-2 text-xs font-medium text-emerald-700">Bài đang dùng giao diện HTML custom.</p>
+              )}
+            </div>}
+
             {/* Content */}
-            <div id="field-content">
+            {layoutMode !== "CUSTOM_HTML" && <div id="field-content">
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Nội dung chi tiết <span style={{ color: colors.primary.DEFAULT }}>*</span>
               </label>
@@ -1324,10 +1393,10 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
                 />
               </div>
               {fieldErrors.content && <p className="mt-1 text-xs text-red-500">{fieldErrors.content}</p>}
-            </div>
+            </div>}
 
             {/* FAQs */}
-            <div id="field-faqs">
+            {layoutMode !== "CUSTOM_HTML" && <div id="field-faqs">
               <div className="mb-3 flex items-center justify-between">
                 <label className="block text-sm font-semibold text-gray-700">
                   Câu hỏi thường gặp
@@ -1422,7 +1491,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
                 </p>
                 {fieldErrors.faqs && <p className="mt-1 text-xs text-red-500">{fieldErrors.faqs}</p>}
               </div>
-            </div>
+            </div>}
 
             {isPressReleaseCategory && (
               <div id="field-pdfMediaId">
