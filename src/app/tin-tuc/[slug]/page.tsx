@@ -109,14 +109,7 @@ export default async function NewsDetail({ params }: Props) {
 
   let relatedArticles: NewsArticle[] = [];
   try {
-    relatedArticles = await newsApi
-      .getPublishedArticles({
-        categorySlug: article.category.slug,
-        excludeId: article.id,
-        limit: 3,
-      })
-      .then((data) => data.items)
-      .catch(() => [] as NewsArticle[]);
+    relatedArticles = await newsApi.getRelatedPublishedArticles(article.id);
   } catch {
     relatedArticles = [];
   }

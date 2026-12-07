@@ -21,6 +21,9 @@ export const newsApi = {
   getPublishedArticles: (filters?: Omit<ArticleFilters, 'status'> & { excludeId?: string; page?: number; limit?: number }) =>
     apiClient.get<PaginatedResponse<NewsArticle>>(ENDPOINTS.NEWS.PUBLISHED, { params: filters }).then((res) => res.data),
 
+  getRelatedPublishedArticles: (articleId: string) =>
+    apiClient.get<NewsArticle[]>(ENDPOINTS.NEWS.RELATED, { params: { articleId } }).then((res) => res.data),
+
   getArticleById: (id: string) =>
     apiClient.get<NewsArticle>(ENDPOINTS.NEWS.DETAIL(id)).then((res) => res.data),
 

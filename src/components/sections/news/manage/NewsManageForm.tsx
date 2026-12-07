@@ -101,6 +101,7 @@ interface FormState {
   slug: string;
   summary: string;
   content: string;
+  relatedTags: string[];
   source: string;
   displayAuthorId: string;
   displayReviewerId: string;
@@ -122,6 +123,7 @@ function articleToFormState(article?: NewsArticle): FormState {
       slug: "",
       summary: "",
       content: "",
+      relatedTags: [],
       source: "",
       displayAuthorId: "",
       displayReviewerId: "",
@@ -144,6 +146,7 @@ function articleToFormState(article?: NewsArticle): FormState {
     slug: article.slug,
     summary: article.summary ?? "",
     content: article.content,
+    relatedTags: article.relatedTags ?? [],
     source: article.source ?? "",
     displayAuthorId: article.displayAuthorId ?? "",
     displayReviewerId: article.displayReviewerId ?? "",
@@ -164,6 +167,8 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
   const { hasPermission, account } = useAuth();
   const authorName = initialData?.author?.name ?? account?.name ?? "—";
   const [form, setForm] = useState<FormState>(() => articleToFormState(initialData));
+  const [relatedTagInput, setRelatedTagInput] = useState("");
+  const [relatedTagError, setRelatedTagError] = useState("");
   const [layoutMode, setLayoutMode] = useState<"STANDARD" | "CUSTOM_HTML">(
     initialData?.layoutType === "CUSTOM_HTML" ? "CUSTOM_HTML" : "STANDARD",
   );
@@ -286,6 +291,8 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
   useEffect(() => {
     queueMicrotask(() => {
       setForm(articleToFormState(initialData));
+      setRelatedTagInput("");
+      setRelatedTagError("");
       setLayoutMode(initialData?.layoutType === "CUSTOM_HTML" ? "CUSTOM_HTML" : "STANDARD");
       setImagePreview(initialData?.featuredImage?.url || "");
       setFeaturedImageFile(null);
@@ -351,6 +358,35 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
       }
       return next;
     });
+  };
+
+  const addRelatedTags = (rawTags: string[]) => {
+    const incoming = rawTags.map((tag) => tag.trim().replace(/\s+/g, " ")).filter(Boolean);
+    if (!incoming.length) return;
+    if (incoming.some((tag) => tag.length > 100)) {
+      setRelatedTagError("Mỗi thẻ tối đa 100 ký tự.");
+      return;
+    }
+
+    const normalize = (tag: string) => tag.normalize("NFC").toLocaleLowerCase("vi");
+    const existingKeys = new Set(form.relatedTags.map(normalize));
+    const newTags: string[] = [];
+    for (const tag of incoming) {
+      const key = normalize(tag);
+      if (!existingKeys.has(key)) {
+        existingKeys.add(key);
+        newTags.push(tag);
+      }
+    }
+
+    if (form.relatedTags.length + newTags.length > 30) {
+      setRelatedTagError("Bài viết chỉ có thể có tối đa 30 thẻ.");
+      return;
+    }
+
+    update("relatedTags", [...form.relatedTags, ...newTags]);
+    setRelatedTagInput("");
+    setRelatedTagError("");
   };
 
   const handleTogglePublishedFeatured = async (checked: boolean) => {
@@ -539,6 +575,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
       slug: form.slug,
       summary: null,
       content: form.content,
+      relatedTags: form.relatedTags,
       layoutType: layoutMode,
       source: form.source || null,
       metaTitle: form.metaTitle || null,
@@ -882,6 +919,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
         slug: form.slug,
         summary: null,
         content: processedContent,
+        relatedTags: form.relatedTags,
         categoryId: form.categoryId,
         featuredImageMediaId,
         pdfMediaId,
@@ -1377,6 +1415,69 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
                 <p className="mt-2 text-xs font-medium text-emerald-700">Bài đang dùng giao diện HTML custom.</p>
               )}
             </div>}
+
+            <div id="field-relatedTags">
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                Thẻ liên quan
+              </label>
+              <div className="flex min-h-11 flex-wrap items-center gap-2 rounded-lg border border-gray-200 bg-white p-2 transition-colors hover:border-gray-300 focus-within:border-gray-400">
+                {form.relatedTags.map((tag, index) => (
+                  <span
+                    key={`${tag}-${index}`}
+                    className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-700"
+                  >
+                    {tag}
+                    {!isReadOnly && (
+                      <button
+                        type="button"
+                        aria-label={`Xóa thẻ ${tag}`}
+                        onClick={() => {
+                          update("relatedTags", form.relatedTags.filter((_, tagIndex) => tagIndex !== index));
+                          setRelatedTagError("");
+                        }}
+                        className="text-gray-400 transition-colors hover:text-red-500"
+                      >
+                        <X size={12} />
+                      </button>
+                    )}
+                  </span>
+                ))}
+                {!isReadOnly && (
+                  <input
+                    value={relatedTagInput}
+                    onChange={(e) => {
+                      setRelatedTagInput(e.target.value);
+                      if (relatedTagError) setRelatedTagError("");
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        addRelatedTags(relatedTagInput.split(/\r?\n/));
+                      } else if (e.key === "Backspace" && !relatedTagInput && form.relatedTags.length) {
+                        update("relatedTags", form.relatedTags.slice(0, -1));
+                      }
+                    }}
+                    onPaste={(e) => {
+                      const pasted = e.clipboardData.getData("text");
+                      if (pasted.includes("\n")) {
+                        e.preventDefault();
+                        addRelatedTags(pasted.split(/\r?\n/));
+                      }
+                    }}
+                    onBlur={() => {
+                      if (relatedTagInput.trim()) addRelatedTags(relatedTagInput.split(/\r?\n/));
+                    }}
+                    placeholder={form.relatedTags.length ? "Thêm thẻ..." : "Nhập tag rồi Enter"}
+                    maxLength={100}
+                    className="min-w-[180px] flex-1 border-0 bg-transparent px-1 py-1 text-sm text-gray-800 outline-none placeholder:text-gray-400"
+                  />
+                )}
+              </div>
+              <p className="mt-1 text-xs text-gray-500">
+                Nhập nội dung rồi nhấn Enter để tạo thẻ. Có thể dán nhiều dòng cùng lúc.
+              </p>
+              {relatedTagError && <p className="mt-1 text-xs text-red-600">{relatedTagError}</p>}
+            </div>
 
             {/* Content */}
             {layoutMode !== "CUSTOM_HTML" && <div id="field-content">

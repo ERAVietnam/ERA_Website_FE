@@ -10,6 +10,7 @@ export const ENDPOINTS = {
     CATEGORIES: '/articles/categories',
     LIST: '/articles',
     PUBLISHED: '/articles/published',
+    RELATED: '/articles/related',
     DETAIL: (id: string) => `/articles/${id}`,
     DETAIL_BY_SLUG: (slug: string) => `/articles/by-slug/${slug}`,
     CREATE: '/articles',
