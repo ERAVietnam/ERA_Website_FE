@@ -31,6 +31,12 @@ import {
   TableCellProperties,
   TableProperties,
   GeneralHtmlSupport,
+  MediaEmbedEditing,
+  AutoMediaEmbed,
+  Widget,
+  IconMedia,
+  ContextualBalloon,
+  clickOutsideHandler,
   ButtonView,
   createDropdown,
   addListToDropdown,
@@ -38,6 +44,8 @@ import {
   Collection,
 } from "ckeditor5";
 import "ckeditor5/ckeditor5.css";
+import { LinkFormView } from "@ckeditor/ckeditor5-link";
+import { getYouTubeVideoId } from "@/lib/youtube";
 import type { EditorConfig, PluginConstructor, Editor } from "@ckeditor/ckeditor5-core";
 import type { HeadingConfig } from "@ckeditor/ckeditor5-heading";
 import type { FileRepository } from "@ckeditor/ckeditor5-upload";
@@ -226,6 +234,75 @@ function ImageLayoutDropdownPlugin(editor: Editor) {
   });
 }
 
+function YouTubeBalloonPlugin(editor: Editor) {
+  const balloon = editor.plugins.get(ContextualBalloon);
+
+  editor.ui.componentFactory.add("youtubeEmbed", (locale) => {
+    const toolbarButton = new ButtonView(locale);
+    toolbarButton.set({ label: "Media embed", icon: IconMedia, tooltip: true });
+
+    const command = editor.commands.get("mediaEmbed");
+    if (command) toolbarButton.bind("isEnabled").to(command, "isEnabled");
+
+    const formView = new LinkFormView(locale, []);
+    const displayedTextRow = formView.children.get(1);
+    if (displayedTextRow) formView.children.remove(displayedTextRow);
+    formView.urlInputView.label = "YouTube URL";
+    formView.urlInputView.fieldView.placeholder = "https://www.youtube.com/watch?v=...";
+
+    const close = (focusEditor = true) => {
+      if (balloon.hasView(formView)) balloon.remove(formView);
+      if (focusEditor) editor.editing.view.focus();
+    };
+
+    const insert = () => {
+      const videoId = getYouTubeVideoId(formView.urlInputView.fieldView.element?.value.trim() || "");
+      if (!videoId) {
+        formView.urlInputView.errorText = "Vui lòng nhập link YouTube hợp lệ.";
+        formView.urlInputView.focus();
+        return;
+      }
+      editor.execute("mediaEmbed", `https://www.youtube.com/watch?v=${videoId}`);
+      close();
+    };
+
+    formView.on("submit", () => insert());
+    formView.on("cancel", () => close());
+    toolbarButton.on("execute", () => {
+      if (balloon.hasView(formView)) {
+        close();
+        return;
+      }
+
+      formView.resetFormStatus();
+      formView.urlInputView.fieldView.value = typeof command?.value === "string" ? command.value : "";
+      formView.saveButtonView.label = "Insert";
+      balloon.add({
+        view: formView,
+        position: {
+          target: () => {
+            const view = editor.editing.view;
+            const range = view.document.selection.getFirstRange();
+            return range
+              ? view.domConverter.viewRangeToDom(range)
+              : editor.ui.getEditableElement()!;
+          },
+        },
+      });
+      formView.urlInputView.focus();
+    });
+
+    clickOutsideHandler({
+      emitter: formView,
+      activator: () => balloon.hasView(formView),
+      contextElements: () => [balloon.view.element, toolbarButton.element].filter((element): element is HTMLElement => !!element),
+      callback: () => close(false),
+    });
+
+    return toolbarButton;
+  });
+}
+
 const baseFontColorConfig = {
   colors: [
     { color: colors.neutral.black, label: "Đen" },
@@ -338,6 +415,27 @@ class CustomEditor extends ClassicEditor {
   } as EditorConfig;
 }
 
+class NewsEditor extends CustomEditor {
+  static builtinPlugins = [
+    ...CustomEditor.builtinPlugins,
+    MediaEmbedEditing,
+    AutoMediaEmbed,
+    Widget,
+    ContextualBalloon,
+    YouTubeBalloonPlugin,
+  ] as PluginConstructor[];
+
+  static defaultConfig = {
+    ...CustomEditor.defaultConfig,
+    mediaEmbed: {
+      removeProviders: [
+        "dailymotion", "spotify", "vimeo", "instagram", "twitter",
+        "googleMaps", "flickr", "facebook",
+      ],
+    },
+  } as EditorConfig;
+}
+
 class PlainEditor extends ClassicEditor {
   static builtinPlugins = [
     Essentials,
@@ -409,6 +507,7 @@ export default function RichEditor({
   onOpenImageGrid,
   onOpenImageCarousel,
   onOpenImageList,
+  enableYoutubeEmbed = false,
 }: {
   value: string;
   onChange: (val: string) => void;
@@ -419,6 +518,7 @@ export default function RichEditor({
   onOpenImageGrid?: ImageGridOpenHandler;
   onOpenImageCarousel?: ImageCarouselOpenHandler;
   onOpenImageList?: () => void;
+  enableYoutubeEmbed?: boolean;
 }) {
   const wordCountRef = useRef<HTMLDivElement>(null);
   const isFocusedRef = useRef(false);
@@ -867,6 +967,7 @@ export default function RichEditor({
         ...(disableFontColor ? [] : ["fontColor", "fontBackgroundColor"]),
         "|",
         "link",
+        ...(enableYoutubeEmbed ? ["youtubeEmbed"] : []),
         ...(disableImage ? [] : [...(onOpenImageGrid ? ["imageLayout"] : []), "imageUpload"]),
         "|",
         "bulletedList",
@@ -921,7 +1022,7 @@ export default function RichEditor({
       }`}
     >
       <CKEditor
-        editor={disableImage ? PlainEditor : CustomEditor}
+        editor={enableYoutubeEmbed ? NewsEditor : disableImage ? PlainEditor : CustomEditor}
         data={displayData}
         disabled={disabled}
         config={

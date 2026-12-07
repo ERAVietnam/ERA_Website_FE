@@ -896,6 +896,7 @@ export function ProjectsManageForm({
                 value={form.content}
                 onChange={(val) => update("content", val)}
                 disabled={isReadOnly || isSubmitting}
+                enableYoutubeEmbed
                 onOpenImageGrid={openImageGridModal}
                 onOpenImageCarousel={openImageCarouselModal}
               />

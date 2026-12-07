@@ -749,6 +749,21 @@ body:has([data-era-custom-html-article]) > .flex-1 {
   line-height: 1.75;
 }
 
+.ck.ck-youtube-form {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: min(440px, calc(100vw - 32px));
+  padding: 12px;
+  background: white;
+}
+
+.ck.ck-youtube-form .ck-labeled-field-view {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
 .richtext-content h1 {
   font-size: 26px;
   font-weight: 800;

@@ -980,7 +980,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
           </Button>
         </div>
 
-        {!isReadOnly && canUseCustomHtml && (
+        {!initialData && !isReadOnly && canUseCustomHtml && (
           <div className="mb-6 rounded-xl border border-gray-200 bg-gray-50 p-3">
             <div className="mb-3 text-sm font-semibold text-gray-700">Loại giao diện bài viết</div>
             <div className="flex flex-wrap gap-2" role="group" aria-label="Loại giao diện bài viết">
@@ -1383,11 +1383,13 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
               <label className="block text-sm font-semibold text-gray-700 mb-2">
                 Nội dung chi tiết <span style={{ color: colors.primary.DEFAULT }}>*</span>
               </label>
+              <p className="mb-2 text-xs text-gray-500">Nhấn YouTube trên thanh công cụ và dán link để nhúng video vào bài.</p>
               <div className={`rounded-lg border overflow-hidden transition-colors ${fieldErrors.content ? "border-red-300 focus-within:border-red-400" : "border-gray-200 focus-within:border-gray-400"}`}>
                 <RichEditor
                   value={form.content}
                   onChange={(val) => update("content", val)}
                   disabled={isReadOnly}
+                  enableYoutubeEmbed
                   onOpenImageGrid={openImageGridModal}
                   onOpenImageCarousel={openImageCarouselModal}
                 />
