@@ -8,6 +8,7 @@ import parse, {
 import Lightbox from "yet-another-react-lightbox";
 import { ImageCarousel } from "./ImageCarousel";
 import type { ImageCarouselItem } from "./image-carousel-layout";
+import { getYouTubeVideoId } from "@/lib/youtube";
 import "yet-another-react-lightbox/styles.css";
 
 interface RichTextContentProps {
@@ -130,6 +131,26 @@ export const RichTextContent = forwardRef<HTMLDivElement, RichTextContentProps>(
 
     const parserOptions: HTMLReactParserOptions = {
       replace: (node) => {
+        if (isHtmlElement(node) && node.name === "figure" && node.attribs.class?.split(/\s+/).includes("media")) {
+          const embed = node.children.find((child) => isHtmlElement(child) && child.name === "oembed");
+          const videoId = embed && isHtmlElement(embed) ? getYouTubeVideoId(embed.attribs.url || "") : null;
+          if (videoId) {
+            return (
+              <div className="my-6 aspect-video w-full overflow-hidden rounded-lg bg-black">
+                <iframe
+                  title="Video YouTube"
+                  src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+                  className="h-full w-full border-0"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  referrerPolicy="strict-origin-when-cross-origin"
+                />
+              </div>
+            );
+          }
+        }
+
         if (
           isHtmlElement(node) &&
           node.attribs["data-era-image-carousel"] === "true"
