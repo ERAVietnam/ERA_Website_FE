@@ -44,6 +44,7 @@ export interface NewsArticle {
   slug: string;
   summary?: string | null;
   content: string;
+  relatedTags?: string[];
   featuredImageMediaId?: string | null;
   featuredImage?: Media | null;
   pdfMediaId?: string | null;
@@ -81,6 +82,7 @@ export interface CreateArticleInput {
   slug: string;
   summary?: string | null;
   content: string;
+  relatedTags?: string[];
   categoryId: string;
   featuredImageMediaId?: string | null;
   pdfMediaId?: string | null;
