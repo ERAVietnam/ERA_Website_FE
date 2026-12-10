@@ -61,4 +61,7 @@ export const newsApi = {
       headers: { 'Content-Type': 'multipart/form-data' },
     }).then((res) => res.data);
   },
+
+  downloadCustomHtml: (id: string) =>
+    apiClient.get<Blob>(ENDPOINTS.NEWS.CUSTOM_HTML_DOWNLOAD(id), { responseType: 'blob' }).then((res) => res.data),
 };

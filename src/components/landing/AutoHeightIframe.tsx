@@ -8,6 +8,7 @@ type AutoHeightIframeProps = {
   frameId?: string;
   observeContentSize?: boolean;
   contentBottomSelector?: string;
+  sandbox?: string;
 };
 
 export default function AutoHeightIframe({
@@ -16,6 +17,7 @@ export default function AutoHeightIframe({
   frameId,
   observeContentSize = false,
   contentBottomSelector,
+  sandbox,
 }: AutoHeightIframeProps) {
   const frameRef = useRef<HTMLIFrameElement>(null);
 
@@ -25,7 +27,8 @@ export default function AutoHeightIframe({
 
     const resize = () => {
       const document = frame.contentDocument;
-      if (!document) return;
+      const documentElement = document?.documentElement;
+      if (!document || !documentElement) return;
 
       const content = contentBottomSelector
         ? document.querySelector<HTMLElement>(contentBottomSelector)
@@ -37,7 +40,7 @@ export default function AutoHeightIframe({
         ? Math.max(bounds.bottom, bounds.top + content.scrollHeight) + (frame.contentWindow?.scrollY ?? 0)
         : 0;
       const documentHeight = Math.max(
-        document.documentElement.scrollHeight,
+        documentElement.scrollHeight,
         document.body?.scrollHeight ?? 0,
       );
 
@@ -61,7 +64,7 @@ export default function AutoHeightIframe({
     };
     const observeFrameContent = () => {
       stopObserving();
-      if (!observeContentSize || !frame.contentDocument || typeof ResizeObserver === "undefined") return;
+      if (!observeContentSize || !frame.contentDocument?.documentElement || typeof ResizeObserver === "undefined") return;
       const document = frame.contentDocument;
       const contentWindow = frame.contentWindow;
       document.addEventListener("load", resize, true);
@@ -109,6 +112,7 @@ export default function AutoHeightIframe({
       id={frameId}
       title={title}
       src={src}
+      sandbox={sandbox}
       className="block w-full border-0"
       scrolling="no"
       style={{ height: "100vh" }}
