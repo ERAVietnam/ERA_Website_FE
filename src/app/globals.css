@@ -115,15 +115,9 @@ body {
   font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Custom HTML news pages own their complete layout and scrolling context. */
-body:has([data-era-custom-html-article]) > header,
-body:has([data-era-custom-html-article]) > footer,
+/* Custom HTML news pages use the shared site header/footer around their content. */
 body:has([data-era-custom-html-article]) > button {
   display: none !important;
-}
-
-body:has([data-era-custom-html-article]) > .flex-1 {
-  padding-top: 0 !important;
 }
 
 /* ============================================

@@ -1823,6 +1823,7 @@ export function NewsManageForm({ initialData, readOnly = false, onSave, onCancel
         article={buildPreviewArticle()}
         isOpen={showPreview}
         onClose={() => setShowPreview(false)}
+        canDownloadHtml={canUseCustomHtml}
       />
       <ImageGridModal
         isOpen={imageGridModal.isOpen}

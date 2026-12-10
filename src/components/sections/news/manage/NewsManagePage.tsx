@@ -323,6 +323,7 @@ export default function NewsManagePage() {
             article={previewArticle}
             isOpen={!!previewArticle}
             onClose={() => setPreviewArticle(null)}
+            canDownloadHtml={hasPermission("system.super_admin") || hasPermission("news.articles.html.create")}
           />
 
           <ArticleHistoryDialog
