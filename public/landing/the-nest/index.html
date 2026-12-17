@@ -253,6 +253,8 @@ h3{margin:0;font-weight:600}
 .tab{font-family:inherit;font-size:14.5px;font-weight:600;color:var(--xanh-dem);background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:11px 20px;min-height:44px;cursor:pointer}
 .tab:hover{border-color:var(--xanh)}
 .tab[aria-selected="true"]{background:var(--xanh);border-color:var(--xanh);color:#fff}
+.tg-video{aspect-ratio:16/9;overflow:hidden;background:#101614}
+.tg-video iframe{display:block;width:100%;height:100%;border:0}
 .tg[hidden]{display:none}
 .tg figure{margin:0;cursor:zoom-in}
 .tg figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
@@ -337,6 +339,14 @@ h3{margin:0;font-weight:600}
 .nm-dau h3{font-family:var(--serif);font-weight:700;font-size:clamp(25px,2.4vw,34px);color:var(--tieu);line-height:1.25}
 .nm-dau h3 small{display:block;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dat);margin-bottom:12px}
 .nm-dau p{margin:12px 0 0;font-size:16px;line-height:1.75;color:var(--text)}
+.td-gallery{--td-gap:clamp(6px,1vw,12px);display:grid;gap:var(--td-gap)}
+.td-row{display:grid}
+.td-row figure{margin:0;cursor:zoom-in}
+.td-row img{display:block;width:100%;height:auto}
+.td-gallery-mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--td-gap)}
+.td-gallery-column{display:flex;min-width:0;flex-direction:column;gap:var(--td-gap)}
+.td-gallery-column figure{margin:0;cursor:zoom-in}
+.td-gallery-column img{display:block;width:100%;height:auto}
 .nm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px);list-style:none;margin:0;padding:0}
 .nm figure{margin:0;cursor:zoom-in;overflow:hidden}
 .nm img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -385,6 +395,9 @@ h3{margin:0;font-weight:600}
 .faq summary::after{transform:rotate(90deg)}
 .faq details[open] summary::after{transform:rotate(0)}
 .faq details p{margin:0;padding:0 56px 24px 0;color:var(--text);font-size:16px;line-height:1.8}
+.faq-pricing-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 56px 24px 0;align-items:start}
+.faq-pricing-images figure{margin:0;cursor:zoom-in}
+.faq-pricing-images img{display:block;width:100%;height:auto}
 
 /* ---------- 9 · ĐĂNG KÝ ---------- */
 .cta{position:relative;background:var(--xanh-dem);padding:clamp(80px,8.6vw,136px) 22px;overflow:hidden}
@@ -996,6 +1009,7 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
           <button class="tab" role="tab" id="t-sang-tao" aria-selected="false" aria-controls="p-sang-tao" tabindex="-1" type="button">Sáng tạo</button>
           <button class="tab" role="tab" id="t-cong-dong" aria-selected="false" aria-controls="p-cong-dong" tabindex="-1" type="button">Cộng đồng</button>
           <button class="tab" role="tab" id="t-kid" aria-selected="false" aria-controls="p-kid" tabindex="-1" type="button">Kid Club</button>
+          <button class="tab" role="tab" id="t-video" aria-selected="false" aria-controls="p-video" tabindex="-1" type="button">Video</button>
         </div>
         <div class="tg" role="tabpanel" id="p-ho-boi" aria-labelledby="t-ho-boi"><figure data-zoom="assets/img/the-nest-ho-boi-vo-cuc-tang-25-toa-east.webp"><img src="assets/img/the-nest-ho-boi-vo-cuc-tang-25-toa-east.webp" width="1200" height="676" loading="lazy" decoding="async" alt="Hồ bơi vô cực tầng 25 tòa EAST The NEST dưới mái vòm cong về đêm (ảnh minh họa)"></figure><h3>Hồ bơi kép</h3><p>Hồ bơi tầng 4 tòa WEST – ốc đảo yên bình giữa mảng xanh; hồ bơi vô cực “Trên mây” tầng 25 tòa EAST – mặt nước như hòa vào đường chân trời.</p></div>
         <div class="tg" role="tabpanel" id="p-sky" aria-labelledby="t-sky" hidden><figure data-zoom="assets/img/the-nest-sky-lounge-tang-25-hoang-hon.webp"><img src="assets/img/the-nest-sky-lounge-tang-25-hoang-hon.webp" width="1200" height="765" loading="lazy" decoding="async" alt="Sky Lounge tầng 25 tòa EAST The NEST cạnh hồ bơi vô cực lúc hoàng hôn (ảnh minh họa)"></figure><h3>Sky Lounge</h3><p>Tầng 25 tòa EAST, liền kề hồ bơi vô cực – điểm hẹn cho những buổi sum vầy, gặp gỡ khi hoàng hôn phản chiếu trên mặt nước.</p></div>
@@ -1003,6 +1017,7 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
         <div class="tg" role="tabpanel" id="p-sang-tao" aria-labelledby="t-sang-tao" hidden><figure data-zoom="assets/img/the-nest-khong-gian-sang-tao-co-working-tang-1.webp"><img src="assets/img/the-nest-khong-gian-sang-tao-co-working-tang-1.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Không gian sáng tạo, co-working tầng 1 The NEST nhiều ánh sáng tự nhiên (ảnh minh họa)"></figure><h3>Không gian sáng tạo</h3><p>Góc làm việc thoáng mở tầng 1 cả hai tòa, tràn ánh sáng tự nhiên, bố cục tinh gọn để ý tưởng được sẻ chia mỗi ngày.</p></div>
         <div class="tg" role="tabpanel" id="p-cong-dong" aria-labelledby="t-cong-dong" hidden><figure data-zoom="assets/img/the-nest-dai-sanh-cu-dan-tran-cao-4-8m.webp"><img src="assets/img/the-nest-dai-sanh-cu-dan-tran-cao-4-8m.webp" width="1200" height="774" loading="lazy" decoding="async" alt="Đại sảnh cư dân The NEST trần cao 4,8 m với sofa và bảng màu ấm (ảnh minh họa)"></figure><h3>2 đại sảnh cư dân</h3><p>Trần cao 4,8 m tại tầng 1 mỗi tòa, đón ánh sáng tự nhiên – như bước vào “phòng khách thứ hai”, nơi khởi đầu những khoảnh khắc sum vầy.</p></div>
         <div class="tg" role="tabpanel" id="p-kid" aria-labelledby="t-kid" hidden><figure data-zoom="assets/img/the-nest-kid-club-92m2-tang-1-toa-east.webp"><img src="assets/img/the-nest-kid-club-92m2-tang-1-toa-east.webp" width="1000" height="774" loading="lazy" decoding="async" alt="Kid Club 92 m² tầng 1 tòa EAST The NEST với cầu trượt và khung vòm (ảnh minh họa)"></figure><h3>Kid Club 92 m²</h3><p>Tầng 1 tòa EAST, kết nối không gian vui chơi trong nhà và ngoài trời, bao phủ bởi mảng xanh tự nhiên.</p></div>
+        <div class="tg" role="tabpanel" id="p-video" aria-labelledby="t-video" hidden><div class="tg-video"><iframe src="https://drive.google.com/file/d/18GFFIleTqFi8zXCgM1-c4t2yAGA-vi4_/preview" title="Video tiện ích The NEST" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>
       </div>
       <div class="rv">
         <h3 class="ti-nhom">Tầng 1 · sảnh &amp; sân vườn<small>Hai tòa EAST · WEST</small></h3>
@@ -1074,13 +1089,38 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
   </div>
 </section>
 
+<!-- ======================= 6 · TIẾN ĐỘ DỰ ÁN ======================= -->
+<section class="sec bg-nga" id="tien-do-du-an" aria-labelledby="tien-do-title">
+  <div class="wrap">
+    <div class="head mot rv">
+      <p class="eb" aria-hidden="true"><b>06</b><i></i>Cập nhật công trình</p>
+      <h2 id="tien-do-title"><span class="s">Cập nhật công trình</span>Tiến độ xây dựng The NEST</h2>
+    </div>
+    <div class="td-gallery rv">
+      <div class="td-row">
+        <figure data-zoom="assets/img/the-nest-tien-do-cover.jpg" data-alt="Cập nhật tiến độ xây dựng The NEST tháng 12/2026"><img src="assets/img/the-nest-tien-do-cover.jpg" alt="Cập nhật tiến độ xây dựng The NEST tháng 12/2026" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="td-gallery-mosaic">
+        <div class="td-gallery-column">
+          <figure data-zoom="assets/img/the-nest-tien-do-03.jpg" data-alt="Tiến độ xây dựng The NEST, ảnh 3"><img src="assets/img/the-nest-tien-do-03.jpg" alt="Tiến độ xây dựng The NEST, ảnh 3" loading="lazy" decoding="async"></figure>
+          <figure data-zoom="assets/img/the-nest-tien-do-06.jpg" data-alt="Tiến độ xây dựng The NEST, ảnh 6"><img src="assets/img/the-nest-tien-do-06.jpg" alt="Tiến độ xây dựng The NEST, ảnh 6" loading="lazy" decoding="async"></figure>
+        </div>
+        <div class="td-gallery-column">
+          <figure data-zoom="assets/img/the-nest-tien-do-05.jpg" data-alt="Tiến độ xây dựng The NEST, ảnh 5"><img src="assets/img/the-nest-tien-do-05.jpg" alt="Tiến độ xây dựng The NEST, ảnh 5" loading="lazy" decoding="async"></figure>
+          <figure data-zoom="assets/img/the-nest-tien-do-04.jpg" data-alt="Tiến độ xây dựng The NEST, ảnh 4"><img src="assets/img/the-nest-tien-do-04.jpg" alt="Tiến độ xây dựng The NEST, ảnh 4" loading="lazy" decoding="async"></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= 7 · CHỦ ĐẦU TƯ (sheet mục 9 · brochure tr.21–23 · trang chính thức CĐT) ======================= -->
 <section class="sec" id="chu-dau-tu">
   <svg class="hoa tr" viewBox="0 0 42.06 64.84" aria-hidden="true"><use href="#dau-vom"/></svg>
   <div class="wrap">
     <div class="head rv">
       <div>
-        <p class="eb" aria-hidden="true"><b>06</b><i></i>Chủ đầu tư</p>
+        <p class="eb" aria-hidden="true"><b>07</b><i></i>Chủ đầu tư</p>
         <h2><span class="s">Uy tín vững vàng</span>Becamex Tokyu – hơn 100 năm kinh nghiệm phát triển đô thị Nhật Bản</h2>
       </div>
       <p class="fact" data-gon="5">Kế thừa hơn 100 năm kinh nghiệm phát triển đô thị tại Nhật Bản từ Tập đoàn Tokyu, Becamex Tokyu tiên phong kiến tạo hình mẫu đô thị TOD hiện đại tại siêu phường Bình Dương, mang đến môi trường sống văn minh, tiện nghi và giàu tính kết nối cho cộng đồng. Tập đoàn Tokyu thành lập năm 1922, hiện sở hữu 214 công ty thành viên cùng 7 tập đoàn hoạt động toàn cầu trong các lĩnh vực giao thông, bất động sản, nghỉ dưỡng và dịch vụ đời sống.</p>
@@ -1125,7 +1165,7 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
   <svg class="hoa br" viewBox="0 0 42.06 64.84" aria-hidden="true"><use href="#dau-vom"/></svg>
   <div class="wrap">
     <div class="head mot rv">
-      <p class="eb" aria-hidden="true"><b>07</b><i></i>Hỏi đáp</p>
+      <p class="eb" aria-hidden="true"><b>08</b><i></i>Hỏi đáp</p>
       <h2><span class="s">Câu hỏi thường gặp</span>Hỏi đáp về The NEST Midori Park</h2>
     </div>
     <div class="faq rv">
@@ -1136,7 +1176,7 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
       <details><summary>The NEST có những tiện ích gì?</summary><p>Hồ bơi tầng 4 tòa WEST và hồ bơi vô cực tầng 25 tòa EAST, Sky Lounge tầng 25, gym &amp; yoga gần 400 m² (tầng 1 tòa WEST và tầng 25 tòa EAST), không gian sáng tạo tầng 1 cả 2 tòa, 2 đại sảnh cư dân trần cao 4,8 m, Kid Club 92 m², cùng greenway gần 6 ha của MIDORI PARK.</p></details>
       <details><summary>Nhà mẫu The NEST có concept gì?</summary><p>Hai concept nhà mẫu: Campuccino – cảm hứng camping kết hợp cà phê, không gian mở liền mạch làm việc, thư giãn, sáng tạo; và Golf Vista – tông vật liệu và ánh sáng trầm, cân bằng. Phòng trưng bày Becamex Tokyu Gallery tại Lô A11, đường Lý Thái Tổ, phường Bình Dương.</p></details>
       <details><summary>The NEST đạt giải thưởng gì?</summary><p>The NEST đạt giải Best Young Lifestyle Condominium (căn hộ phong cách trẻ xuất sắc nhất) tại PropertyGuru Vietnam Property Awards 2025.</p></details>
-      <details><summary>Giá bán The NEST bao nhiêu?</summary><p>Trang này chưa đăng giá bán. Bảng hàng, mặt bằng và chính sách mới nhất được chuyên viên ERA Vietnam gửi trực tiếp khi Quý khách đăng ký tư vấn.</p></details>
+      <details><summary>Giá bán The NEST bao nhiêu?</summary><p>Trang này chưa đăng giá bán. Bảng hàng, mặt bằng và chính sách mới nhất được chuyên viên ERA Vietnam gửi trực tiếp khi Quý khách đăng ký tư vấn.</p><div class="faq-pricing-images"><figure data-zoom="assets/img/the-nest-chinh-sach-ban-hang-east.jpg" data-alt="Chính sách bán hàng The NEST – EAST Tower"><img src="assets/img/the-nest-chinh-sach-ban-hang-east.jpg" alt="Chính sách bán hàng The NEST – EAST Tower" loading="lazy" decoding="async"></figure><figure data-zoom="assets/img/the-nest-chinh-sach-ban-hang-west.jpg" data-alt="Chính sách bán hàng The NEST – WEST Tower"><img src="assets/img/the-nest-chinh-sach-ban-hang-west.jpg" alt="Chính sách bán hàng The NEST – WEST Tower" loading="lazy" decoding="async"></figure></div></details>
     </div>
   </div>
 </section>
@@ -1219,6 +1259,6 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
   <img id="lb-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
 </div>
 
-<script src="assets/js/the-nest.js?v=38c1d62c" defer></script>
+<script src="assets/js/the-nest.js?v=gallery-20261217" defer></script>
 </body>
 </html>
