@@ -347,6 +347,9 @@ h3{margin:0;font-weight:600}
 .td-gallery-column{display:flex;min-width:0;flex-direction:column;gap:var(--td-gap)}
 .td-gallery-column figure{margin:0;cursor:zoom-in}
 .td-gallery-column img{display:block;width:100%;height:auto}
+.csbh-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px)}
+.csbh-gallery figure{margin:0;cursor:zoom-in}
+.csbh-gallery img{display:block;width:100%;height:auto}
 .nm{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.4vw,36px);list-style:none;margin:0;padding:0}
 .nm figure{margin:0;cursor:zoom-in;overflow:hidden}
 .nm img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -355,7 +358,7 @@ h3{margin:0;font-weight:600}
 .nm h4 small{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--dat);margin-left:10px}
 .nm p{margin:8px 0 0;font-size:15.5px;line-height:1.7;color:var(--text)}
 @media (max-width:860px){ .ch-luoi{grid-template-columns:1fr 1fr} .ch-luoi li:nth-child(n){padding-left:0;border-right:0} .ch-luoi li:nth-child(odd){border-right:1px solid var(--line);padding-right:14px} .ch-luoi li:nth-child(even){padding-left:14px} }
-@media (max-width:640px){ .nm{grid-template-columns:1fr} }
+@media (max-width:640px){ .nm,.csbh-gallery{grid-template-columns:1fr} }
 @media (max-width:420px){ .ch-luoi{grid-template-columns:1fr} .ch-luoi li:nth-child(n){border-right:0;padding:14px 0} }
 
 /* ---------- 7 · CHỦ ĐẦU TƯ ---------- */
@@ -384,7 +387,7 @@ h3{margin:0;font-weight:600}
 @media (max-width:960px){ .cdt{grid-template-columns:1fr} }
 @media (max-width:520px){ .cdt-ds li{grid-template-columns:1fr;gap:4px} .giai{grid-template-columns:1fr} .tru li{padding-right:12px} }
 
-/* ---------- 8 · HỎI ĐÁP ---------- */
+/* ---------- 9 · HỎI ĐÁP ---------- */
 .faq{max-width:920px;margin:0;border-top:1px solid var(--line-2)}
 .faq details{border-bottom:1px solid var(--line-2)}
 .faq summary{list-style:none;cursor:pointer;padding:22px 56px 22px 0;font-weight:600;color:var(--ink);font-size:18px;position:relative;line-height:1.5}
@@ -395,11 +398,7 @@ h3{margin:0;font-weight:600}
 .faq summary::after{transform:rotate(90deg)}
 .faq details[open] summary::after{transform:rotate(0)}
 .faq details p{margin:0;padding:0 56px 24px 0;color:var(--text);font-size:16px;line-height:1.8}
-.faq-pricing-images{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 56px 24px 0;align-items:start}
-.faq-pricing-images figure{margin:0;cursor:zoom-in}
-.faq-pricing-images img{display:block;width:100%;height:auto}
-
-/* ---------- 9 · ĐĂNG KÝ ---------- */
+/* ---------- 10 · ĐĂNG KÝ ---------- */
 .cta{position:relative;background:var(--xanh-dem);padding:clamp(80px,8.6vw,136px) 22px;overflow:hidden}
 .cta>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 60%}
 .cta-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(43,27,18,.95) 0%,rgba(43,27,18,.84) 45%,rgba(43,27,18,.35) 100%)}
@@ -1089,11 +1088,25 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
   </div>
 </section>
 
-<!-- ======================= 6 · TIẾN ĐỘ DỰ ÁN ======================= -->
+<!-- ======================= 7 · CHÍNH SÁCH BÁN HÀNG ======================= -->
+<section class="sec" id="chinh-sach-ban-hang" aria-labelledby="chinh-sach-title">
+  <div class="wrap">
+    <div class="head mot rv">
+      <p class="eb" aria-hidden="true"><b>06</b><i></i>Chính sách bán hàng</p>
+      <h2 id="chinh-sach-title"><span class="s">The NEST · EAST &amp; WEST</span>Chính sách bán hàng</h2>
+    </div>
+    <div class="csbh-gallery rv">
+      <figure data-zoom="assets/img/the-nest-chinh-sach-ban-hang-east.jpg" data-alt="Chính sách bán hàng The NEST – EAST Tower"><img src="assets/img/the-nest-chinh-sach-ban-hang-east.jpg" alt="Chính sách bán hàng The NEST – EAST Tower" loading="lazy" decoding="async"></figure>
+      <figure data-zoom="assets/img/the-nest-chinh-sach-ban-hang-west.jpg" data-alt="Chính sách bán hàng The NEST – WEST Tower"><img src="assets/img/the-nest-chinh-sach-ban-hang-west.jpg" alt="Chính sách bán hàng The NEST – WEST Tower" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 8 · TIẾN ĐỘ DỰ ÁN ======================= -->
 <section class="sec bg-nga" id="tien-do-du-an" aria-labelledby="tien-do-title">
   <div class="wrap">
     <div class="head mot rv">
-      <p class="eb" aria-hidden="true"><b>06</b><i></i>Cập nhật công trình</p>
+      <p class="eb" aria-hidden="true"><b>07</b><i></i>Tiến độ công trình</p>
       <h2 id="tien-do-title"><span class="s">Cập nhật công trình</span>Tiến độ xây dựng The NEST</h2>
     </div>
     <div class="td-gallery rv">
@@ -1114,13 +1127,13 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
   </div>
 </section>
 
-<!-- ======================= 7 · CHỦ ĐẦU TƯ (sheet mục 9 · brochure tr.21–23 · trang chính thức CĐT) ======================= -->
+<!-- ======================= 9 · CHỦ ĐẦU TƯ (sheet mục 9 · brochure tr.21–23 · trang chính thức CĐT) ======================= -->
 <section class="sec" id="chu-dau-tu">
   <svg class="hoa tr" viewBox="0 0 42.06 64.84" aria-hidden="true"><use href="#dau-vom"/></svg>
   <div class="wrap">
     <div class="head rv">
       <div>
-        <p class="eb" aria-hidden="true"><b>07</b><i></i>Chủ đầu tư</p>
+        <p class="eb" aria-hidden="true"><b>08</b><i></i>Chủ đầu tư</p>
         <h2><span class="s">Uy tín vững vàng</span>Becamex Tokyu – hơn 100 năm kinh nghiệm phát triển đô thị Nhật Bản</h2>
       </div>
       <p class="fact" data-gon="5">Kế thừa hơn 100 năm kinh nghiệm phát triển đô thị tại Nhật Bản từ Tập đoàn Tokyu, Becamex Tokyu tiên phong kiến tạo hình mẫu đô thị TOD hiện đại tại siêu phường Bình Dương, mang đến môi trường sống văn minh, tiện nghi và giàu tính kết nối cho cộng đồng. Tập đoàn Tokyu thành lập năm 1922, hiện sở hữu 214 công ty thành viên cùng 7 tập đoàn hoạt động toàn cầu trong các lĩnh vực giao thông, bất động sản, nghỉ dưỡng và dịch vụ đời sống.</p>
@@ -1160,12 +1173,12 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
   </div>
 </section>
 
-<!-- ======================= 8 · HỎI ĐÁP (FAQPage tự đồng bộ bằng dong-bo-seo.py) ======================= -->
+<!-- ======================= 10 · HỎI ĐÁP (FAQPage tự đồng bộ bằng dong-bo-seo.py) ======================= -->
 <section class="sec bg-nga" id="hoi-dap">
   <svg class="hoa br" viewBox="0 0 42.06 64.84" aria-hidden="true"><use href="#dau-vom"/></svg>
   <div class="wrap">
     <div class="head mot rv">
-      <p class="eb" aria-hidden="true"><b>08</b><i></i>Hỏi đáp</p>
+      <p class="eb" aria-hidden="true"><b>09</b><i></i>Hỏi đáp</p>
       <h2><span class="s">Câu hỏi thường gặp</span>Hỏi đáp về The NEST Midori Park</h2>
     </div>
     <div class="faq rv">
@@ -1176,12 +1189,12 @@ footer .links a:hover{background:rgba(255,255,255,.4);color:var(--xanh-dem)}
       <details><summary>The NEST có những tiện ích gì?</summary><p>Hồ bơi tầng 4 tòa WEST và hồ bơi vô cực tầng 25 tòa EAST, Sky Lounge tầng 25, gym &amp; yoga gần 400 m² (tầng 1 tòa WEST và tầng 25 tòa EAST), không gian sáng tạo tầng 1 cả 2 tòa, 2 đại sảnh cư dân trần cao 4,8 m, Kid Club 92 m², cùng greenway gần 6 ha của MIDORI PARK.</p></details>
       <details><summary>Nhà mẫu The NEST có concept gì?</summary><p>Hai concept nhà mẫu: Campuccino – cảm hứng camping kết hợp cà phê, không gian mở liền mạch làm việc, thư giãn, sáng tạo; và Golf Vista – tông vật liệu và ánh sáng trầm, cân bằng. Phòng trưng bày Becamex Tokyu Gallery tại Lô A11, đường Lý Thái Tổ, phường Bình Dương.</p></details>
       <details><summary>The NEST đạt giải thưởng gì?</summary><p>The NEST đạt giải Best Young Lifestyle Condominium (căn hộ phong cách trẻ xuất sắc nhất) tại PropertyGuru Vietnam Property Awards 2025.</p></details>
-      <details><summary>Giá bán The NEST bao nhiêu?</summary><p>Trang này chưa đăng giá bán. Bảng hàng, mặt bằng và chính sách mới nhất được chuyên viên ERA Vietnam gửi trực tiếp khi Quý khách đăng ký tư vấn.</p><div class="faq-pricing-images"><figure data-zoom="assets/img/the-nest-chinh-sach-ban-hang-east.jpg" data-alt="Chính sách bán hàng The NEST – EAST Tower"><img src="assets/img/the-nest-chinh-sach-ban-hang-east.jpg" alt="Chính sách bán hàng The NEST – EAST Tower" loading="lazy" decoding="async"></figure><figure data-zoom="assets/img/the-nest-chinh-sach-ban-hang-west.jpg" data-alt="Chính sách bán hàng The NEST – WEST Tower"><img src="assets/img/the-nest-chinh-sach-ban-hang-west.jpg" alt="Chính sách bán hàng The NEST – WEST Tower" loading="lazy" decoding="async"></figure></div></details>
+      <details><summary>Giá bán The NEST bao nhiêu?</summary><p>Trang này chưa đăng giá bán. Bảng hàng, mặt bằng và chính sách mới nhất được chuyên viên ERA Vietnam gửi trực tiếp khi Quý khách đăng ký tư vấn.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ======================= 9 · ĐĂNG KÝ (sheet mục 10)
+<!-- ======================= 11 · ĐĂNG KÝ (sheet mục 10)
      BẢN CÓ FORM: Họ tên | SĐT | Loại căn quan tâm -> LEAD_ENDPOINT. ======================= -->
 <section class="cta" id="dang-ky">
   <img src="assets/img/the-nest-ve-dem-greenway-midori-park.webp" sizes="100vw" width="1600" height="523" loading="lazy" decoding="async" alt="The NEST về đêm bên greenway của Midori Park (ảnh minh họa)">
