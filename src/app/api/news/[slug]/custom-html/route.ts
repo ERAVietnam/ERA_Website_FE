@@ -34,15 +34,17 @@ function addImageLazyLoading(html: string) {
 
 const heroLoadingStyles = `
 <style id="era-article-hero-loading">
-  @keyframes era-page-reveal-fallback { to { visibility: visible; } }
   html.era-hero-loading body :not(script):not(style) {
     visibility: hidden;
-    animation: era-page-reveal-fallback 0s 15s forwards;
   }
   html.era-hero-loading :is(header[class*="hero" i],section[class*="hero" i],[data-khoi*="hero" i],[id*="hero" i],[class*="hero" i]),
   html.era-hero-loading :is(header[class*="hero" i],section[class*="hero" i],[data-khoi*="hero" i],[id*="hero" i],[class*="hero" i]) * {
     visibility: visible;
-    animation: none;
+  }
+  html.era-hero-loading :is(header[class*="hero" i],section[class*="hero" i],[data-khoi*="hero" i],[id*="hero" i],[class*="hero" i]) * {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+    text-shadow: none !important;
   }
 </style>
 <script>document.documentElement.classList.add("era-hero-loading")</script>`;
@@ -96,9 +98,7 @@ const heroLoadingScript = `<script>(() => {
   if (!imagePromises.length) { showHero(); return; }
   const fontPromise = document.fonts?.ready ?? Promise.resolve();
   imagePromises.push(fontPromise);
-  const timeout = window.setTimeout(showHero, 15000);
   Promise.allSettled(imagePromises).then(() => {
-    window.clearTimeout(timeout);
     showHero();
   });
 })()</script>`;
