@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://era.com.vn/landing/masteri-ct2/sitemap.xml

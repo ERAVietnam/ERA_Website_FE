@@ -212,6 +212,14 @@ const nextConfig: NextConfig = {
           destination: "/landing/masteri-cosmo-central/assets/:path*",
         },
         {
+          source: "/du-an-masteri-ct2/",
+          destination: "/landing/masteri-ct2/index.html",
+        },
+        {
+          source: "/du-an-masteri-ct2/assets/:path*",
+          destination: "/landing/masteri-ct2/assets/:path*",
+        },
+        {
           source: "/du-an-m-landmark-residences/",
           destination: "/landing/m-landmark-residences/index.html",
         },
