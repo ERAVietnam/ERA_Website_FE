@@ -53,6 +53,7 @@ const staticRoutes: MetadataRoute.Sitemap = [
   { url: `${baseUrl}/du-an-elyse-island/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   { url: `${baseUrl}/du-an-diamond-sky/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   { url: `${baseUrl}/du-an-the-legend-da-nang/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
+  { url: `${baseUrl}/du-an-masteri-ct2/`, lastModified: new Date("2026-12-23T00:00:00.000Z"), changeFrequency: "weekly", priority: 0.8 },
   { url: `${baseUrl}/du-an-nobu-da-nang/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   { url: `${baseUrl}/du-an-imperia-sensa-park/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
   { url: `${baseUrl}/du-an-nam-mekong-grand-plaza/`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },

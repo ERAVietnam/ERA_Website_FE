@@ -195,6 +195,7 @@ const specialLayouts: Record<string, LayoutConfig> = {
   "/thank-you-gem-park": { header: false, footer: false, toTop: false, contentPadding: false },
   "/du-an-masteri-cosmo-central": { header: false, footer: false, toTop: false, contentPadding: false },
   "/thank-you-masteri-cosmo-central": { header: false, footer: false, toTop: false, contentPadding: false },
+  "/du-an-masteri-ct2": { header: false, footer: false, toTop: false, contentPadding: false },
   "/du-an-ban-dao-sola": { header: false, footer: false, toTop: false, contentPadding: false },
   "/thank-you-sola": { header: false, footer: false, toTop: false, contentPadding: false },
   "/du-an-arcadia-at-lavila": { header: false, footer: false, toTop: false, contentPadding: false },
