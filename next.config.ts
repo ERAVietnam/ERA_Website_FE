@@ -220,6 +220,14 @@ const nextConfig: NextConfig = {
           destination: "/landing/masteri-ct2/assets/:path*",
         },
         {
+          source: "/du-an-metronas-thu-thiem-the-orbis/",
+          destination: "/landing/metronas-thu-thiem-the-orbis/index.html",
+        },
+        {
+          source: "/du-an-metronas-thu-thiem-the-orbis/assets/:path*",
+          destination: "/landing/metronas-thu-thiem-the-orbis/assets/:path*",
+        },
+        {
           source: "/du-an-m-landmark-residences/",
           destination: "/landing/m-landmark-residences/index.html",
         },
